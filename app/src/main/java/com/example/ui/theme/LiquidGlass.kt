@@ -1,7 +1,6 @@
 package com.example.ui.theme
 
 import android.os.Build
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
@@ -368,20 +367,20 @@ fun Modifier.opticalLiquidGlass(
         }
 
         LiquidGlassTone.DOCK -> if (liveBlur) {
-            if (isDark) Color(0xFF101827).copy(alpha = 0.52f) else Color(0xFFFAFAFF).copy(alpha = 0.48f)
+            if (isDark) Color(0xFF101827).copy(alpha = 0.66f) else Color(0xFFFAFAFF).copy(alpha = 0.64f)
         } else {
-            if (isDark) Color(0xFF101827).copy(alpha = 0.90f) else Color(0xFFFDFEFF).copy(alpha = 0.94f)
+            if (isDark) Color(0xFF101827).copy(alpha = 0.92f) else Color(0xFFFDFEFF).copy(alpha = 0.94f)
         }
 
         LiquidGlassTone.SUBTLE -> if (liveBlur) {
-            if (isDark) Color(0xFF1D293F).copy(alpha = 0.36f) else Color.White.copy(alpha = 0.38f)
+            if (isDark) Color(0xFF1D293F).copy(alpha = 0.40f) else Color.White.copy(alpha = 0.46f)
         } else {
             if (isDark) Color(0xFF1D293F).copy(alpha = 0.72f) else Color.White.copy(alpha = 0.76f)
         }
 
         LiquidGlassTone.ACCENT -> {
             val base = if (isDark) IosBlueDark else IosBlueLight
-            base.copy(alpha = if (liveBlur) 0.76f else 0.96f)
+            base.copy(alpha = if (liveBlur) 0.78f else 0.96f)
         }
     }
 
@@ -499,7 +498,7 @@ fun LiquidGlassCard(
             shape = { shape },
             tone = tone,
             isDark = isDark,
-            blurRadius = if (tone == LiquidGlassTone.DOCK) 6.dp else 5.dp,
+            blurRadius = if (tone == LiquidGlassTone.DOCK) 11.dp else 8.dp,
             refractionHeight = if (tone == LiquidGlassTone.DOCK) 14.dp else 10.dp,
             refractionAmount = if (tone == LiquidGlassTone.DOCK) 22.dp else 16.dp,
             chromaticAberration = false,
@@ -513,12 +512,20 @@ fun LiquidGlassCard(
             isDark = isDark
         )
     }
+    val cardContentColor = if (tone == LiquidGlassTone.ACCENT) {
+        Color.White
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
     Box(
         modifier = modifier
             .then(surfaceModifier)
-            .then(clickableMod),
-        content = content
-    )
+            .then(clickableMod)
+    ) {
+        CompositionLocalProvider(LocalContentColor provides cardContentColor) {
+            content()
+        }
+    }
 }
 
 @Composable
@@ -715,10 +722,11 @@ fun LiquidGlassTabDock(
         ) {
             tabs.forEachIndexed { idx, tab ->
                 val selected = idx == selectedIndex
-                val tint by animateColorAsState(
-                    targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    label = "dock_tab_tint"
-                )
+                val tint = if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                }
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -845,14 +853,11 @@ fun LiquidGlassChip(
         LiquidGlassTokens.specularBorder(tone = LiquidGlassTone.SUBTLE, isDark = isDark)
     }
 
-    val fgColor by animateColorAsState(
-        targetValue = if (selected) {
-            if (isDark) Color(0xFF93C5FD) else Color(0xFF005EC4)
-        } else {
-            MaterialTheme.colorScheme.onSurfaceVariant
-        },
-        label = "glass_chip_fg"
-    )
+    val fgColor = if (selected) {
+        if (isDark) Color(0xFF93C5FD) else Color(0xFF005EC4)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
 
     Box(
         modifier = modifier
@@ -923,10 +928,11 @@ fun LiquidGlassSegmentedTabs(
             } else {
                 BorderStroke(0.dp, Color.Transparent)
             }
-            val textColor by animateColorAsState(
-                targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                label = "seg_tab_fg"
-            )
+            val textColor = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            }
 
             Box(
                 modifier = Modifier

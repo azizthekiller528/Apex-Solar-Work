@@ -63,7 +63,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.compose.SubcomposeAsyncImage
+import coil.compose.AsyncImage
 import com.example.model.DocumentCategory
 import com.example.model.ScannedDocument
 import com.example.ui.theme.LiquidGlassCard
@@ -217,29 +217,35 @@ fun DocumentThumbnail(
     ) {
         when {
             imageRequest != null -> {
-                SubcomposeAsyncImage(
+                var imageLoaded by remember(imageRequest) { mutableStateOf(false) }
+                var imageFailed by remember(imageRequest) { mutableStateOf(false) }
+                if (!imageLoaded) {
+                    ThumbnailFallbackPlaceholder(
+                        category = doc.categoryEnum,
+                        isLoading = !imageFailed
+                    )
+                }
+                AsyncImage(
                     model = imageRequest,
                     imageLoader = imageLoader,
                     contentDescription = "Preview of ${doc.title}",
                     contentScale = ContentScale.Crop,
+                    onLoading = {
+                        imageLoaded = false
+                        imageFailed = false
+                    },
+                    onSuccess = {
+                        imageLoaded = true
+                        imageFailed = false
+                    },
                     onError = {
+                        imageLoaded = false
+                        imageFailed = true
                         if (retryGeneration == 0 && doc.previewBase64.isNotBlank()) {
                             ImageStorageHelper.invalidateThumbnailSource(cacheKey)
                             ThumbnailImageLoader.evict(context, cacheKey)
                             retryGeneration = 1
                         }
-                    },
-                    loading = {
-                        ThumbnailFallbackPlaceholder(
-                            category = doc.categoryEnum,
-                            isLoading = true
-                        )
-                    },
-                    error = {
-                        ThumbnailFallbackPlaceholder(
-                            category = doc.categoryEnum,
-                            isLoading = false
-                        )
                     },
                     modifier = Modifier.fillMaxSize()
                 )

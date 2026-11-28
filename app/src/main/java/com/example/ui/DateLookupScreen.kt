@@ -632,7 +632,7 @@ private fun FilingCalendarCard(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .aspectRatio(1f)
+                                    .aspectRatio(1.2f)
                                     .clip(CircleShape)
                                     .background(
                                         when {

@@ -1,8 +1,8 @@
 {
-  "versionCode": 27,
-  "versionName": "2.16",
-  "apkUrl": "https://raw.githubusercontent.com/azizthekiller528/Apex-Solar-Work/main/Apex_Solar_Work_v2.16.apk",
-  "sha256": "3bf603fcf0ba9fd2c6d0c82662af92461c8f419957d6d199780c7ba27914c735",
-  "sizeBytes": 48059017,
-  "releaseNotes": "• Fixed 120Hz selection on dual 120Hz/144Hz phones (avoids game-only 144Hz fallback to 60Hz)\n• Enabled Android 15/16 Adaptive Refresh Rate touch boost, disabled power-save throttling & requested explicit 120Hz on attached root Compose view\n• Re-applies refresh rate cleanly after decorView attaches"
+  "versionCode": 28,
+  "versionName": "2.17",
+  "apkUrl": "https://raw.githubusercontent.com/azizthekiller528/Apex-Solar-Work/main/Apex_Solar_Work_v2.17.apk",
+  "sha256": "77b1bbf43aefcf2b2ed76ff1b10a3b0a8dc2b853f805688b2bf6b611763f1ff2",
+  "sizeBytes": 48075445,
+  "releaseNotes": "• Fixed dark void background in Day Mode across Vault, By Date, Detail & Scan Review\n• Fixed black-on-dark unreadable card titles in Night Mode (Sites, Expenses & empty states)\n• Switched Vault thumbnails to zero-subcomposition AsyncImage for locked 120 FPS scrolling & instant Light/Dark transitions"
 }

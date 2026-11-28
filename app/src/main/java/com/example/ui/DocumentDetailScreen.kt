@@ -74,7 +74,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -82,6 +81,7 @@ import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -185,21 +185,18 @@ fun DocumentDetailScreen(
     }
 
     val isDark = LocalIsDarkTheme.current
-    val currentIsDark by rememberUpdatedState(isDark)
     val density = LocalDensity.current
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     var topBarClearance by remember(statusTop) { mutableStateOf(statusTop + 70.dp) }
-    val detailBackdrop = rememberLayerBackdrop {
-        drawLiquidAmbientBackground(isDark = currentIsDark)
-        drawContent()
-    }
+    val detailBackdrop = rememberLayerBackdrop()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // LAYER 1 (CAPTURED BY BACKDROP): Full-bleed vertically scrolling document body
+        // LAYER 1 (CAPTURED BY BACKDROP): Full-bleed vertically scrolling document body + ambient field
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .layerBackdrop(detailBackdrop),
+                .layerBackdrop(detailBackdrop)
+                .drawBehind { drawLiquidAmbientBackground(isDark = isDark) },
             contentAlignment = Alignment.TopCenter
         ) {
             Column(

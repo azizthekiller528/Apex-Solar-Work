@@ -97,11 +97,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
@@ -407,7 +407,6 @@ fun DocFolioApp(
         val userInitial = (currentUser?.displayName ?: currentUser?.email ?: "Apex")
             .firstOrNull()?.uppercaseChar()?.toString() ?: "A"
         val density = LocalDensity.current
-        val currentIsDark by rememberUpdatedState(isDarkTheme)
         val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         var topBarClearance by remember(statusTop) { mutableStateOf(statusTop + 76.dp) }
@@ -430,17 +429,15 @@ fun DocFolioApp(
             )
         }
 
-        val contentBackdrop = rememberLayerBackdrop {
-            drawLiquidAmbientBackground(isDark = currentIsDark)
-            drawContent()
-        }
+        val contentBackdrop = rememberLayerBackdrop()
 
         Box(modifier = Modifier.fillMaxSize()) {
-            // LAYER 1 (CAPTURED BY BACKDROP): Full-screen edge-to-edge scrolling body
+            // LAYER 1 (CAPTURED BY BACKDROP): Full-screen edge-to-edge scrolling body + ambient field
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .layerBackdrop(contentBackdrop)
+                    .drawBehind { drawLiquidAmbientBackground(isDark = isDarkTheme) }
             ) {
                 CompositionLocalProvider(LocalHudLiquidBackdrop provides null) {
                     Row(modifier = Modifier.fillMaxSize()) {

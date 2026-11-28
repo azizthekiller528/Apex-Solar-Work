@@ -59,11 +59,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -114,22 +114,19 @@ fun ScanReviewScreen(
     }
 
     val isDark = LocalIsDarkTheme.current
-    val currentIsDark by rememberUpdatedState(isDark)
     val density = LocalDensity.current
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     var topBarClearance by remember(statusTop) { mutableStateOf(statusTop + 70.dp) }
 
-    val contentBackdrop = rememberLayerBackdrop {
-        drawLiquidAmbientBackground(isDark = currentIsDark)
-        drawContent()
-    }
+    val contentBackdrop = rememberLayerBackdrop()
 
     Box(modifier = Modifier.fillMaxSize()) {
-        // LAYER 1 (CAPTURED BY BACKDROP): Full-bleed form / error body
+        // LAYER 1 (CAPTURED BY BACKDROP): Full-bleed form / error body + ambient field
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .layerBackdrop(contentBackdrop),
+                .layerBackdrop(contentBackdrop)
+                .drawBehind { drawLiquidAmbientBackground(isDark = isDark) },
             contentAlignment = Alignment.TopCenter
         ) {
             when (scanState) {
@@ -333,14 +330,10 @@ private fun ReviewDraftView(
     val filedDateError = parsedFiledDate == null
 
     val isDark = LocalIsDarkTheme.current
-    val currentIsDark by rememberUpdatedState(isDark)
     val density = LocalDensity.current
     val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     var bottomBarClearance by remember(navBottom) { mutableStateOf(navBottom + 86.dp) }
-    val formBackdrop = rememberLayerBackdrop {
-        drawLiquidAmbientBackground(isDark = currentIsDark)
-        drawContent()
-    }
+    val formBackdrop = rememberLayerBackdrop()
 
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -350,6 +343,7 @@ private fun ReviewDraftView(
             modifier = Modifier
                 .fillMaxSize()
                 .layerBackdrop(formBackdrop)
+                .drawBehind { drawLiquidAmbientBackground(isDark = isDark) }
                 .widthIn(max = 700.dp)
                 .verticalScroll(rememberScrollState())
                 .padding(

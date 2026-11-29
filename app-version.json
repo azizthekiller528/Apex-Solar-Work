@@ -1,8 +1,8 @@
 {
-  "versionCode": 28,
-  "versionName": "2.17",
-  "apkUrl": "https://raw.githubusercontent.com/azizthekiller528/Apex-Solar-Work/main/Apex_Solar_Work_v2.17.apk",
-  "sha256": "77b1bbf43aefcf2b2ed76ff1b10a3b0a8dc2b853f805688b2bf6b611763f1ff2",
-  "sizeBytes": 48075445,
-  "releaseNotes": "• Fixed dark void background in Day Mode across Vault, By Date, Detail & Scan Review\n• Fixed black-on-dark unreadable card titles in Night Mode (Sites, Expenses & empty states)\n• Switched Vault thumbnails to zero-subcomposition AsyncImage for locked 120 FPS scrolling & instant Light/Dark transitions"
+  "versionCode": 29,
+  "versionName": "2.18",
+  "apkUrl": "https://raw.githubusercontent.com/azizthekiller528/Apex-Solar-Work/main/Apex_Solar_Work_v2.18.apk",
+  "sha256": "936caa068a11bd5c7f4a91fe3d3389076e168074b5be97dac432a41da6766502",
+  "sizeBytes": 48015887,
+  "releaseNotes": "• New Solar Glass Panel adaptive launcher icon across squircle, circle & Material You themed icons\n• Includes all Day/Night contrast fixes & buttery 120 FPS AsyncImage scrolling"
 }

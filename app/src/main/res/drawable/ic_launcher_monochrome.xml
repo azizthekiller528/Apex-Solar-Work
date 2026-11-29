@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Solar orb (upper-right within 66dp adaptive safe zone) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M67,31m-6.5,0a6.5,6.5 0,1 1,13 0a6.5,6.5 0,1 1,-13 0" />
+    <!-- Tilted solar PV panel outline & clean grid -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,43 L68,40 L75,72 L29,74 Z"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45.5,42 L44.5,73.3 M57,41 L59.5,72.7 M32.2,53 L70.4,50.5 M30.6,63 L72.7,61.2"
+        android:strokeWidth="2.1"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+</vector>
